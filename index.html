@@ -628,7 +628,7 @@ button,input,textarea,select{font-family:var(--app-font-family)}
 .app.document-open .main-scroll{height:100%;flex:1 1 100%;min-height:0;padding:0}
 .app.document-open #view-chat.view{padding:0;height:100%;max-width:none}
 .reader-wrap{height:100%;max-width:920px;margin:0 auto;padding:0 25px 15px;position:relative}
-.reader-topbar{height:62px;min-height:62px;display:flex;align-items:center;gap:12px;padding:5px 0 10px;transition:height .22s ease,min-height .22s ease,opacity .16s ease,transform .22s ease,padding .22s ease;overflow:hidden}
+.reader-topbar{position:relative;z-index:24;flex:0 0 auto;height:62px;min-height:62px;display:flex;align-items:center;gap:12px;padding:5px 0 10px;transition:height .22s ease,min-height .22s ease,opacity .16s ease,transform .22s ease,padding .22s ease;overflow:hidden}
 .reader-title-block{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}.reader-title-block b{font-size:16px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.reader-title-block small{font-size:11px;color:#929292;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .reader-actions{display:flex;align-items:center;gap:8px}.reader-icon,.reader-model{height:42px;border:0;border-radius:22px;background:#303030;color:#ddd;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 13px}.reader-icon{width:43px;padding:0}.reader-icon svg{width:20px;height:20px}.reader-model{max-width:190px;font-size:12px}.reader-model svg{width:16px;height:16px;flex:0 0 auto}.reader-model span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .reader-wrap .messages{flex:1;min-height:0;max-width:850px;width:100%;margin:0 auto;padding:34px 10px 28px;scrollbar-width:none}.reader-wrap .messages::-webkit-scrollbar{display:none}.reader-wrap .message{margin-bottom:30px}.reader-wrap .message.assistant .msg-avatar{display:none}.reader-wrap .message.assistant .msg-content{max-width:100%;width:100%}.reader-wrap .message.user .msg-content{background:#303030;border:1px solid #444;border-radius:20px;padding:12px 17px;box-shadow:none}.reader-wrap .message .msg-role{font-size:12px;color:#929292;margin-bottom:8px}.reader-wrap .md{font-size:var(--reader-font-size);line-height:1.78;color:#e6e6e6}.reader-wrap .md h1,.reader-wrap .md h2,.reader-wrap .md h3{color:#f3f3f3}
@@ -690,6 +690,15 @@ button,input,textarea,select{font-family:var(--app-font-family)}
 .support-note-card p:last-child{margin-bottom:0}
 .support-note-card strong{color:var(--text)}
 .support-note-card .support-developer-note{margin-top:16px;padding:14px 16px;border-left:3px solid #8b5cf5;background:#8b5cf510;border-radius:0 12px 12px 0;color:var(--muted)}
+.support-source-card{display:flex;align-items:flex-start;gap:15px;padding:19px 20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(125deg,#1b202a,#191d25)}
+.support-source-icon{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px;background:#ffffff0c;color:#d9dce5;border:1px solid #ffffff12}
+.support-source-icon svg{width:23px;height:23px}
+.support-source-copy{min-width:0;flex:1}
+.support-source-copy h3{font-size:17px;letter-spacing:-.2px;margin:5px 0 6px;color:var(--text)}
+.support-source-copy p{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 10px}
+.support-source-copy>a{display:inline-flex;align-items:center;gap:7px;color:#c4b5fd;font-size:13px;font-weight:650;text-decoration:none}
+.support-source-copy>a:hover{text-decoration:underline;text-underline-offset:3px}
+.support-source-copy>a svg{width:15px;height:15px}
 .support-section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:10px 2px 0}
 .support-section-heading h3{font-size:19px;margin:5px 0 0;letter-spacing:-.3px}
 .support-voluntary{font-size:11px;color:var(--green);padding:6px 9px;border:1px solid #37d6b02c;border-radius:999px;white-space:nowrap}
@@ -723,6 +732,9 @@ button,input,textarea,select{font-family:var(--app-font-family)}
 .support-compact .support-hero-symbol{width:36px;height:36px;margin-bottom:12px}
 .support-compact .support-hero-card h2{font-size:22px}
 .support-compact .support-note-card{padding:17px;border-radius:16px}
+.support-compact .support-source-card{padding:14px;gap:11px}
+.support-compact .support-source-icon{width:38px;height:38px;border-radius:12px}
+.support-compact .support-source-copy h3{font-size:15px}
 .support-compact .support-method-grid{grid-template-columns:1fr}
 .support-compact .support-method-card{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;padding:13px;column-gap:12px}
 .support-compact .support-method-icon{grid-row:1 / span 2}
@@ -733,12 +745,15 @@ button,input,textarea,select{font-family:var(--app-font-family)}
 .support-compact .support-contact-button{margin-left:57px}
 .settings-detail .support-content{margin-top:12px}
 .settings-detail .support-hero-card{border-radius:16px;padding:18px}
+.settings-detail .support-source-card{padding:14px;gap:11px}
+.settings-detail .support-source-icon{width:38px;height:38px;border-radius:12px}
+.settings-detail .support-source-copy h3{font-size:15px}
 .settings-detail .support-hero-card h2{font-size:21px}
 .settings-detail .support-method-grid{grid-template-columns:1fr}
 .settings-detail .support-method-card{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;padding:12px}
 .settings-detail .support-method-icon{grid-row:1 / span 2}
 .settings-detail .support-method-action{grid-column:1 / -1}
-@media(max-width:700px){.support-method-grid{grid-template-columns:1fr}.support-method-card{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;padding:14px}.support-method-icon{grid-row:1 / span 2}.support-method-name{align-self:end}.support-method-desc{min-height:0;align-self:start}.support-method-action{grid-column:1 / -1;margin-top:3px}.support-contact-card{align-items:flex-start;flex-wrap:wrap}.support-contact-copy{flex-basis:calc(100% - 60px)}.support-contact-button{margin-left:57px}.support-page{padding-bottom:90px}}
+@media(max-width:700px){.support-source-card{padding:15px;gap:11px}.support-source-icon{width:39px;height:39px}.support-source-copy h3{font-size:16px}.support-method-grid{grid-template-columns:1fr}.support-method-card{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;padding:14px}.support-method-icon{grid-row:1 / span 2}.support-method-name{align-self:end}.support-method-desc{min-height:0;align-self:start}.support-method-action{grid-column:1 / -1;margin-top:3px}.support-contact-card{align-items:flex-start;flex-wrap:wrap}.support-contact-copy{flex-basis:calc(100% - 60px)}.support-contact-button{margin-left:57px}.support-page{padding-bottom:90px}}
 @media(prefers-reduced-motion:reduce){.support-method-card{transition:none}.support-method-card:hover{transform:none}}
 
 
@@ -817,6 +832,8 @@ button,input,textarea,select{font-family:var(--app-font-family)}
         <button id="collapseFolders" title="Collapse all folders" aria-label="Collapse all folders"><i data-lucide="chevrons-up-down"></i></button>
       </div>
       <div class="explorer-search"><i data-lucide="search"></i><input id="treeSearch" type="search" placeholder="Filter files…" autocomplete="off"></div>
+      <div class="folder-head"><div class="nav-label">Folders & documents</div><span class="folder-head-hint">Long-press for actions</span></div>
+      <div class="folder-list file-tree" id="folderList" role="tree" aria-label="Folders, chats and notes"></div>
       <div class="nav-label explorer-label">Workspace</div>
       <nav class="nav" id="mainNav">
         <button class="nav-btn active" data-view="chats"><i data-lucide="messages-square" class="ico"></i> All chats <span class="count" id="chatCount">0</span></button>
@@ -824,8 +841,6 @@ button,input,textarea,select{font-family:var(--app-font-family)}
         <button class="nav-btn" data-view="favorites"><i data-lucide="star" class="ico"></i> Favorites</button>
         <button class="nav-btn" data-view="trash"><i data-lucide="trash-2" class="ico"></i> Trash</button>
       </nav>
-      <div class="folder-head"><div class="nav-label">Folders & documents</div><span class="folder-head-hint">Long-press for actions</span></div>
-      <div class="folder-list file-tree" id="folderList" role="tree" aria-label="Folders, chats and notes"></div>
     </div>
     <div class="sidebar-bottom">
       <button class="sidebar-vault-switch" id="sidebarVault" type="button"><span><i data-lucide="folder"></i> Files</span><i data-lucide="chevrons-up-down"></i></button>
@@ -1299,7 +1314,7 @@ function openChat(id,{push=true}={}){
  if(record.provider){state.provider=record.provider;state.model=record.model||'';state.models=[];}
  state.view='chat';$('#topTitle').textContent=record.kind==='note'?'Notes':(record.title||'Chat');syncNavigation(record.kind==='note'?'notes':'chat');closeSidebar();$('#mainScroll').scrollTop=0;
  $$('.view').forEach(v=>v.classList.remove('active'));const host=$('#view-chat');host.classList.add('active');playFeedback('tab');
- if(record.kind==='note'){renderNoteDocument(record,uiPrefs.defaultNoteView==='edit');return;}
+ if(record.kind==='note'){renderNoteDocument(record,uiPrefs.defaultNoteView==='edit',{preserveViewport:false});return;}
  host.innerHTML=`<div class="chat-wrap reader-wrap" id="chatView">
   <button class="reader-restore" id="readerRestore" type="button" aria-label="Show hidden controls"><i data-lucide="panel-top-open"></i><span>Show controls</span></button>
   <div class="reader-topbar" id="readerTopbar"><button class="reader-icon" id="readerSidebarToggle" aria-label="Open files"><i data-lucide="panel-left"></i></button><div class="reader-title-block"><b id="chatTitle">${esc(record.title)}</b><small id="readerSubline">${esc(record.provider?((PROVIDERS[record.provider]?.name||'AI')+' · '+(record.model||'Choose model')):'Your private conversation')}</small></div><div class="reader-actions"><button class="reader-model" id="activeModelBtn"><i data-lucide="sparkles"></i><span id="activeModelLabel">${esc(record.model||state.model||'Choose model')}</span></button><button class="reader-icon" id="chatMore" aria-label="More options"><i data-lucide="more-vertical"></i></button></div></div>
@@ -1314,8 +1329,27 @@ function openChat(id,{push=true}={}){
  $('#readerNew').onclick=()=>createChat();
  $('#readerLatest').onclick=()=>{const m=$('#messages');m?.scrollTo({top:m.scrollHeight,behavior:'smooth'});setReaderChromeHidden(false)};
 }
-function renderNoteDocument(c,editing=false){
- const host=$('#view-chat');if(!host)return;state.noteEditing=editing;
+function captureNoteViewport(){
+ const container=$('#noteContentScroll');
+ const editor=$('#noteEditor');
+ const activeScroller=editor||container;
+ return {
+  // In short/landscape viewports both the outer pane and textarea can scroll.
+  // Treat their offsets as one document position when changing modes.
+  scrollTop:(container?.scrollTop||0)+(editor?.scrollTop||0),
+  scrollLeft:(container?.scrollLeft||0)+(editor?.scrollLeft||0),
+  containerScrollTop:container?.scrollTop||0,
+  wasEditing:!!editor,
+  selectionStart:editor?.selectionStart??null,
+  selectionEnd:editor?.selectionEnd??null,
+  selectionDirection:editor?.selectionDirection??'none',
+  chromeHidden:$('.app')?.classList.contains('reader-chrome-hidden')||false
+ };
+}
+function renderNoteDocument(c,editing=false,{preserveViewport=true}={}){
+ const host=$('#view-chat');if(!host)return;
+ const previous=preserveViewport?captureNoteViewport():null;
+ state.noteEditing=editing;
  host.innerHTML=`<div class="chat-wrap reader-wrap note-reader-wrap" id="noteReader">
   <button class="reader-restore" id="readerRestore" type="button" aria-label="Show hidden controls"><i data-lucide="panel-top-open"></i><span>Show controls</span></button>
   <div class="reader-topbar" id="readerTopbar"><button class="reader-icon" id="readerSidebarToggle" aria-label="Open files"><i data-lucide="panel-left"></i></button><div class="reader-title-block"><b id="chatTitle">${esc(c.title)}</b><small><span id="saveStatus">Saved</span> · Markdown note · ${esc(c.folder||'Notes')}</small></div><div class="reader-actions"><button class="reader-icon" id="noteEditTop" aria-label="Toggle note editing"><i data-lucide="${editing?'book-open':'pencil'}"></i></button><button class="reader-icon" id="chatMore" aria-label="More options"><i data-lucide="more-vertical"></i></button></div></div>
@@ -1330,15 +1364,53 @@ function renderNoteDocument(c,editing=false){
   if(state.noteEditing){
    const editor=$('#noteEditor');if(editor)c.noteContent=editor.value;
    const ok=await persist(c);if(!ok){toast('Note could not be saved.','error');return;}
-   renderNoteDocument(c,false);toast('Note saved','success');
-  }else renderNoteDocument(c,true);
+   renderNoteDocument(c,false,{preserveViewport:true});toast('Note saved','success');
+  }else renderNoteDocument(c,true,{preserveViewport:true});
  };
  $('#noteEditTop').onclick=toggleNoteMode;
  $('#noteEdit').onclick=toggleNoteMode;
  $('#noteExport').onclick=()=>downloadMarkdown(c);
  $('#notePreviewSearch').onclick=()=>searchCurrentDocument(c);
- if(editing){const editor=$('#noteEditor');let timer=null;editor?.addEventListener('input',()=>{c.noteContent=editor.value;const status=$('#saveStatus');if(status)status.textContent='Unsaved';clearTimeout(timer);timer=setTimeout(async()=>{if(uiPrefs.autoSave){const ok=await persist(c);if($('#saveStatus'))$('#saveStatus').textContent=ok?'Saved':'Save failed';}},650);});}
- const scrollBox=$('#noteContentScroll');if(scrollBox)initChatReaderChrome(scrollBox);
+ if(editing){
+  const editor=$('#noteEditor');let timer=null;
+  editor?.addEventListener('input',()=>{
+   c.noteContent=editor.value;
+   const status=$('#saveStatus');if(status)status.textContent='Unsaved';
+   clearTimeout(timer);
+   timer=setTimeout(async()=>{
+    if(uiPrefs.autoSave){
+     const ok=await persist(c);
+     const currentStatus=$('#saveStatus');if(currentStatus)currentStatus.textContent=ok?'Saved':'Save failed';
+    }
+   },650);
+  });
+ }
+ const scrollBox=$('#noteContentScroll');
+ const activeScroller=editing?$('#noteEditor'):scrollBox;
+ if(activeScroller)initChatReaderChrome(activeScroller);
+ // Preview uses the outer document scroller; edit mode uses the textarea itself.
+ // Transfer the same vertical position between them after the new DOM has laid out.
+ if(previous){
+  requestAnimationFrame(()=>{
+   if(!scrollBox?.isConnected)return;
+   const editor=$('#noteEditor');
+   if(editing&&editor){
+    const outerMax=Math.max(0,scrollBox.scrollHeight-scrollBox.clientHeight);
+    const innerMax=Math.max(0,editor.scrollHeight-editor.clientHeight);
+    const outerTop=Math.min(outerMax,previous.scrollTop);
+    scrollBox.scrollTop=outerTop;
+    editor.scrollTop=Math.min(innerMax,Math.max(0,previous.scrollTop-outerTop));
+    editor.scrollLeft=previous.scrollLeft;
+    if(previous.wasEditing&&Number.isInteger(previous.selectionStart)&&Number.isInteger(previous.selectionEnd)){
+     try{editor.setSelectionRange(previous.selectionStart,previous.selectionEnd,previous.selectionDirection);}catch{}
+    }
+   }else{
+    scrollBox.scrollTop=previous.scrollTop;
+    scrollBox.scrollLeft=previous.scrollLeft;
+   }
+   setReaderChromeHidden(previous.chromeHidden);
+  });
+ }
 }
 function searchCurrentDocument(record){
  const initial=record.kind==='chat'?'':(record.noteContent||'');
@@ -1478,7 +1550,7 @@ async function createNote(){if(!state.vault||!state.vaultReady){toast('Choose a 
 async function renameRecord(c){const v=prompt('New name',c.title);if(!v?.trim())return;const old=c._fileName,oldFolder=c._fileFolder??(c.deleted?'.trash':c.folder);const previousTitle=c.title;c.title=v.trim();if(!await persist(c)){c.title=previousTitle;await dbPut('chats',c);return}if(state.vault&&old&&old!==c._fileName){try{await removeVaultFile(oldFolder,old)}catch{}}toast('Renamed');renderAll();if(state.activeId===c.id)renderChat()}
 async function moveRecord(c){const choices=state.folders.filter(x=>x!=='.trash');const v=prompt('Move to folder:\n'+choices.join(', '),c.folder||'Chats');if(!v)return;if(!choices.includes(v.trim())){toast('That folder is not in the current folder list. Create it first.','error');return}const old=c._fileName,oldFolder=c._fileFolder??c.folder,previousFolder=c.folder;c.folder=v.trim();if(!await persist(c)){c.folder=previousFolder;await dbPut('chats',c);return}if(state.vault&&old&&(old!==c._fileName||oldFolder!==c._fileFolder)){try{await removeVaultFile(oldFolder,old)}catch{}}renderAll();toast('Moved to '+c.folder,'success')}
 async function deleteRecord(c){if(!confirm(`Move “${c.title}” to Trash?`))return;const old=c._fileName,oldFolder=c._fileFolder??c.folder;c.deleted=true;if(!await persist(c)){c.deleted=false;await dbPut('chats',c);return}if(state.vault&&old&&(old!==c._fileName||oldFolder!==c._fileFolder)){try{await removeVaultFile(oldFolder,old)}catch{}}if(state.activeId===c.id){state.activeId=null;setView('chats')}renderAll();toast('Moved to Trash')}
-async function restoreRecord(c){const old=c._fileName,oldFileFolder=c._fileFolder??'.trash',previousFolder=c.folder,previousDeleted=c.deleted;c.deleted=false;c.folder=c.kind==='note'?'Notes':'Chats';if(!await persist(c)){c.deleted=previousDeleted;c.folder=previousFolder;await dbPut('chats',c);return}if(state.vault&&old&&(old!==c._fileName||oldFileFolder!==c._fileFolder)){try{await removeVaultFile(oldFileFolder,old)}catch{}}renderAll();toast('Restored','success')}
+async function restoreRecord(c){const old=c._fileName,oldFileFolder=c._fileFolder??'.trash',previousFolder=c.folder,previousDeleted=c.deleted;const destination=previousFolder&&state.folders.includes(previousFolder)?previousFolder:(c.kind==='note'?'Notes':'Chats');c.deleted=false;c.folder=destination;if(!await persist(c)){c.deleted=previousDeleted;c.folder=previousFolder;await dbPut('chats',c);return}if(state.vault&&old&&(old!==c._fileName||oldFileFolder!==c._fileFolder)){try{await removeVaultFile(oldFileFolder,old)}catch{}}renderAll();toast('Restored'+(destination?' to '+destination:''),'success')}
 async function duplicateRecord(c){const d=structuredClone(c);d.id=uid();d.title=c.title+' (copy)';d.createdAt=new Date().toISOString();d.updatedAt=d.createdAt;d.deleted=false;if(!await persist(d))return;state.chats.unshift(d);renderAll();toast('Duplicated','success')}
 function recordMenu(c){
  const isChat=c.kind==='chat';
@@ -1490,7 +1562,7 @@ function recordMenu(c){
   const action=b.dataset.act;closeModal();
   if(action==='model'){if(state.activeId!==c.id)openChat(c.id);openModelPicker();return;}
   if(action==='instructions'){if(state.activeId!==c.id)openChat(c.id);generationSettings(c);return;}
-  if(action==='edit'){if(state.activeId!==c.id)openChat(c.id);if(state.noteEditing){const editor=$('#noteEditor');if(editor)c.noteContent=editor.value;const ok=await persist(c);if(ok){renderNoteDocument(c,false);toast('Note saved','success')}else toast('Note could not be saved.','error')}else renderNoteDocument(c,true);return;}
+  if(action==='edit'){if(state.activeId!==c.id)openChat(c.id);if(state.noteEditing){const editor=$('#noteEditor');if(editor)c.noteContent=editor.value;const ok=await persist(c);if(ok){renderNoteDocument(c,false,{preserveViewport:true});toast('Note saved','success')}else toast('Note could not be saved.','error')}else renderNoteDocument(c,true,{preserveViewport:true});return;}
   if(action==='settings'){if(state.activeId!==c.id)openChat(c.id);setView('settings');return;}
   const actions={rename:()=>renameRecord(c),move:()=>moveRecord(c),duplicate:()=>duplicateRecord(c),favorite:async()=>{const previous=c.favorite;c.favorite=!c.favorite;if(!await persist(c)){c.favorite=previous;return;}renderAll()},export:()=>downloadMarkdown(c),delete:()=>deleteRecord(c)};
   await actions[action]?.();
@@ -1619,7 +1691,23 @@ async function importVaultZip(file){
 }
 async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copied','success')}catch{toast('Clipboard permission was blocked.','error')}}
 async function editMessage(i){const c=active(),m=c?.messages[i];if(!m)return;const value=prompt('Edit your message',m.content);if(value===null)return;const previous=structuredClone(c.messages);m.content=value;c.messages=c.messages.slice(0,i+1);if(!await persist(c)){c.messages=previous;return;}renderChat()}
-async function regenerate(){const c=active();if(!c)return;const last=c.messages[c.messages.length-1];if(last?.role==='assistant')c.messages.pop();const u=[...c.messages].reverse().find(m=>m.role==='user');if(!u)return;await sendToAI(c)}
+async function regenerate(){
+ const c=active();if(!c||state.isSending)return;
+ const previousMessages=c.messages.slice(),last=c.messages[c.messages.length-1];
+ const lastUser=[...c.messages].reverse().find(m=>m.role==='user');
+ if(!lastUser){toast('There is no user message to regenerate.','warning');return;}
+ const provider=c.provider||state.provider,model=c.model||(provider===state.provider?state.model:'');
+ if(!state.credentials[provider]?.key&&await vaultHasSavedCredentials()){
+  const previousProvider=state.provider;state.provider=provider;
+  if(!await unlockCredentialVault()){state.provider=previousProvider;return;}
+ }
+ if(!state.credentials[provider]?.key){state.provider=provider;await openProviderModal();return;}
+ if(!model){state.provider=provider;await openModelPicker();return;}
+ if(last?.role==='assistant')c.messages=c.messages.slice(0,-1);
+ c.provider=provider;c.model=model;
+ if(!await persist(c)){c.messages=previousMessages;toast('Could not save the conversation before regenerating.','error');renderChat();return;}
+ await sendToAI(c);
+}
 async function sendMessage(){
  const c=active(),input=$('#composerInput');if(!c||state.isSending)return;
  const text=input.value.trim();if(!text&&!state.pendingFiles.length)return;
@@ -1695,7 +1783,20 @@ async function fetchModels(provider=state.provider){const key=state.credentials[
  models.sort((a,b)=>a.name.localeCompare(b.name));state.models=models;const catalogue={provider,models,updatedAt:new Date().toISOString()};try{await dbPut('meta',{key:'models:'+provider,value:models})}catch(error){console.warn('Model cache update failed:',error)}if(state.vault&&state.vaultReady){try{await writeVaultFile('Settings','models-'+provider+'.json',JSON.stringify(catalogue,null,2))}catch(error){console.warn('Model catalogue could not be mirrored to the selected vault:',error)}}return models;}
 async function openModelPicker(){if(!state.credentials[state.provider]?.key){if(await vaultHasSavedCredentials()){if(!await unlockCredentialVault())return;}if(!state.credentials[state.provider]?.key){await openProviderModal();return;}}const cached=await dbGet('meta','models:'+state.provider);if(!state.models.length&&cached?.value)state.models=cached.value;const saved=state.models;openModal(`<div class="modal-head"><h2>Choose a model</h2><button class="icon-btn" data-close>×</button></div><p class="modal-desc">Choose a text conversation model from ${esc(PROVIDERS[state.provider]?.name||'your provider')}.</p><input class="input" id="modelSearch" placeholder="Search models…"/><div class="model-list" id="modelList">${saved.length?saved.map(m=>modelHTML(m)).join(''):'<div class="empty"><b>No models loaded</b><p>Connect a provider and fetch its model catalogue.</p></div>'}</div><div class="modal-actions"><button class="btn" id="refreshModels">↻ Refresh models</button><button class="btn" id="manualModel">Enter model ID</button></div><div class="notice warning">Capability note: Gemini and OpenRouter expose useful capability metadata. OpenAI-compatible model lists and Anthropic model lists may not fully describe capabilities. Known non-chat IDs are excluded, but verify a model with its provider before use.</div>`);const list=()=>{const q=$('#modelSearch').value.toLowerCase();$('#modelList').innerHTML=state.models.filter(m=>(m.name+' '+m.id).toLowerCase().includes(q)).map(m=>modelHTML(m)).join('')||'<div class="empty"><b>No matching models</b></div>';$$('[data-model]').forEach(b=>b.onclick=()=>selectModel(b.dataset.model))};$('#modelSearch').oninput=list;$$('[data-model]').forEach(b=>b.onclick=()=>selectModel(b.dataset.model));$('#refreshModels').onclick=async()=>{try{await fetchModels();list();toast('Model catalogue refreshed','success')}catch(e){toast(e.message,'error')}};$('#manualModel').onclick=()=>{const v=prompt('Enter the exact model ID from your provider');if(v?.trim())selectModel(v.trim())}}
 function modelHTML(m){return `<div class="model-item"><div style="min-width:0"><b>${esc(m.name)}</b><small>${esc(m.id)} · ${esc(m.detail||'Text model')}</small></div><button class="btn ${state.model===m.id?'primary':''}" data-model="${esc(m.id)}">${state.model===m.id?'Selected':'Select'}</button></div>`}
-async function selectModel(id){const previous=state.model;state.model=id;try{await saveConfig();const c=active();if(c){c.model=id;c.provider=state.provider;if(!await persist(c))throw new Error('The conversation could not be saved in browser storage.');renderChat()}closeModal();renderAll();toast('Model selected: '+id,'success')}catch(error){state.model=previous;toast('Could not save model selection: '+error.message,'error')}}
+async function selectModel(id){
+ const previousModel=state.model,previousProvider=state.provider,c=active(),previousRecordModel=c?.model,previousRecordProvider=c?.provider;
+ state.model=id;
+ try{
+  await saveConfig();
+  if(c){c.model=id;c.provider=state.provider;if(!await persist(c))throw new Error('The conversation could not be saved in browser storage.');renderChat();}
+  closeModal();renderAll();toast('Model selected: '+id,'success');
+ }catch(error){
+  state.model=previousModel;state.provider=previousProvider;
+  if(c){c.model=previousRecordModel;c.provider=previousRecordProvider;try{await persist(c);}catch{await dbPut('chats',c).catch(()=>{});}}
+  await saveConfig().catch(()=>{});
+  toast('Could not save model selection: '+error.message,'error');
+ }
+}
 function generationSettings(c=active()){openModal(`<div class="modal-head"><h2>Conversation instructions</h2><button class="icon-btn" data-close>×</button></div><p class="modal-desc">These settings apply to this conversation.</p><div class="form-group"><label class="form-label">System instruction</label><textarea class="textarea" id="systemPrompt" rows="5" placeholder="You are a helpful assistant…">${esc(c?.systemPrompt||'')}</textarea><div class="hint">Sent as a system instruction where supported. The current provider adapter may map this differently.</div></div><div class="notice">BYOK currently exposes the shared generation controls supported by the selected provider. Unsupported parameters are intentionally not sent.</div><div class="modal-actions"><button class="btn" data-close>Cancel</button><button class="btn primary" id="savePrompt">Save instruction</button></div>`);$('#savePrompt').onclick=async()=>{if(c){const previous=c.systemPrompt;c.systemPrompt=$('#systemPrompt').value;if(!await persist(c)){c.systemPrompt=previous;return;}}closeModal();toast('Instruction saved','success')}}
 async function handleFiles(files){
  if(!files.length)return;
@@ -1774,17 +1875,37 @@ function renderFolders(){
  for(const r of live){let path=r.folder||(r.kind==='note'?'Notes':'Chats');paths.add(path);const parts=path.split('/');for(let i=1;i<parts.length;i++)paths.add(parts.slice(0,i).join('/'));}
  const all=[...paths].filter(p=>p&&!['Settings','Attachments','Templates','.trash'].includes(p.split('/')[0])).sort((a,b)=>a.localeCompare(b));
  state.folders=[...new Set(all)];
+ const query=$('#treeSearch')?.value?.trim().toLowerCase()||'';
+ const matchedRecords=new Set(),matchedPaths=new Set();
+ if(query){
+  const matchingFolderRoots=all.filter(path=>path.toLowerCase().includes(query));
+  for(const root of matchingFolderRoots){
+   for(const path of all)if(path===root||path.startsWith(root+'/'))matchedPaths.add(path);
+   for(const record of live)if(record.folder===root||String(record.folder||'').startsWith(root+'/'))matchedRecords.add(record.id);
+  }
+  for(const record of live){
+   const body=(record.title||'')+' '+(record.messages||[]).map(m=>m.content||'').join(' ')+(record.noteContent||'');
+   if(body.toLowerCase().includes(query)){
+    matchedRecords.add(record.id);
+    const folder=record.folder||(record.kind==='note'?'Notes':'Chats');
+    const parts=folder.split('/');for(let i=1;i<=parts.length;i++)matchedPaths.add(parts.slice(0,i).join('/'));
+   }
+  }
+  for(const id of matchedRecords){const record=live.find(r=>r.id===id);if(!record)continue;const folder=record.folder||(record.kind==='note'?'Notes':'Chats');const parts=folder.split('/');for(let i=1;i<=parts.length;i++)matchedPaths.add(parts.slice(0,i).join('/'));}
+ }
  const directChildren=parent=>all.filter(p=>{if(parent&&!p.startsWith(parent+'/'))return false;const rem=parent?p.slice(parent.length+1):p;return !!rem&&!rem.includes('/');}).sort((a,b)=>a.localeCompare(b));
  const recordCompare=(a,b)=>treeSortRecent?(b.updatedAt||'').localeCompare(a.updatedAt||''):a.title.localeCompare(b.title);
  const countIn=path=>live.filter(r=>r.folder===path||String(r.folder||'').startsWith(path+'/')).length;
  function node(path,level=0){
-  const hasChildren=directChildren(path).some(p=>p!==path)||live.some(r=>r.folder===path);
-  const expanded=expandedFolders.has(path);
+  if(query&&!matchedPaths.has(path))return '';
+  const kidsPaths=directChildren(path).filter(p=>p!==path&&(!query||matchedPaths.has(p)));
+  const recordsInFolder=live.filter(r=>(r.folder||(r.kind==='note'?'Notes':'Chats'))===path&&(!query||matchedRecords.has(r.id))).sort(recordCompare);
+  const expanded=expandedFolders.has(path)||!!(query&&(kidsPaths.length||recordsInFolder.length));
   const iconName=expanded?'folder-open':'folder';
   const folderRow=`<div class="tree-folder-row ${state.folder===path?'selected':''}" style="--tree-level:${level}"><button class="tree-disclosure" data-folder-expand="${esc(path)}" aria-label="${expanded?'Collapse':'Expand'} ${esc(path)}" aria-expanded="${expanded}"><i data-lucide="${expanded?'chevron-down':'chevron-right'}"></i></button><button class="tree-folder-label" data-folder-open="${esc(path)}" title="Open ${esc(path)}"><i data-lucide="${iconName}"></i><span>${esc(path.split('/').pop())}</span><small>${countIn(path)||''}</small></button><button class="tree-more" data-folder-more="${esc(path)}" aria-label="More actions for ${esc(path)}"><i data-lucide="more-horizontal"></i></button></div>`;
   if(!expanded)return folderRow;
-  const kids=directChildren(path).filter(p=>p!==path).map(p=>node(p,level+1)).join('');
-  const records=live.filter(r=>(r.folder||(r.kind==='note'?'Notes':'Chats'))===path).sort(recordCompare).map(r=>`<button class="tree-document ${state.activeId===r.id&&state.view==='chat'?'active':''}" style="--tree-level:${level+1}" data-tree-record="${esc(r.id)}" title="${esc(r.title)}"><i data-lucide="${r.kind==='note'?'file-text':'message-square'}"></i><span>${esc(r.title||'Untitled')}</span>${r.favorite?'<i data-lucide="star" class="tree-favorite"></i>':''}</button>`).join('');
+  const kids=kidsPaths.map(p=>node(p,level+1)).join('');
+  const records=recordsInFolder.map(r=>`<button class="tree-document ${state.activeId===r.id&&state.view==='chat'?'active':''}" style="--tree-level:${level+1}" data-tree-record="${esc(r.id)}" title="${esc(r.title)}"><i data-lucide="${r.kind==='note'?'file-text':'message-square'}"></i><span>${esc(r.title||'Untitled')}</span>${r.favorite?'<i data-lucide="star" class="tree-favorite"></i>':''}</button>`).join('');
   return folderRow+`<div class="tree-children">${kids}${records}</div>`;
  }
  const roots=directChildren('').map(p=>node(p,0)).join('');
@@ -1795,7 +1916,6 @@ function renderFolders(){
  $$('[data-folder-open]',el).forEach(b=>{b.onclick=()=>{state.folder=b.dataset.folderOpen;setView('vault');};attachLongPress(b,()=>folderMenu(b.dataset.folderOpen));});
  $$('[data-folder-more]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();folderMenu(b.dataset.folderMore)});
  $$('[data-tree-record]',el).forEach(b=>{const rec=()=>state.chats.find(x=>x.id===b.dataset.treeRecord);let held=false;attachLongPress(b,()=>{const c=rec();if(c){held=true;recordMenu(c);setTimeout(()=>held=false,900)}});b.onclick=()=>{if(!held){const c=rec();if(c)openChat(c.id)}};});
- const query=$('#treeSearch')?.value?.trim().toLowerCase()||'';if(query){$$('.tree-document',el).forEach(item=>item.classList.toggle('hidden',!item.textContent.toLowerCase().includes(query)));$$('.tree-folder-row',el).forEach(item=>{const name=item.textContent.toLowerCase();if(name.includes(query))item.classList.remove('hidden');});}
  const status=$('#sidebarVaultName');if(status)status.textContent=state.vaultName||'Documents';
  const counts=$('#sidebarVaultCounts');if(counts)counts.textContent=`${live.length} documents · ${state.folders.length} folders`;
 }
@@ -1853,6 +1973,15 @@ function supportContentHTML(compact=false){
    <p><strong>BYOK is free to use and has no paid subscription or paywall.</strong> You bring your own provider API key; any AI usage charges are billed separately by that provider under its own pricing and terms.</p>
    <p>Optional contributions help fund ongoing development, maintenance, compatibility improvements, documentation and testing. There is no obligation to contribute.</p>
    <p class="support-developer-note">Thank you for using BYOK, reporting issues and sharing feedback. Your support helps make the project more reliable for everyone.</p>
+  </section>
+  <section class="support-source-card" aria-label="BYOK source code">
+   <div class="support-source-icon"><i data-lucide="github"></i></div>
+   <div class="support-source-copy">
+    <span class="support-eyebrow">PROJECT REPOSITORY</span>
+    <h3>Explore the BYOK source code</h3>
+    <p>Browse the implementation, review project updates, report issues or contribute improvements on GitHub.</p>
+    <a href="https://github.com/diekaiju/byok" target="_blank" rel="noopener noreferrer">View source code on GitHub <i data-lucide="arrow-up-right"></i></a>
+   </div>
   </section>
   <div class="support-section-heading"><div><span class="support-eyebrow">OPTIONAL CONTRIBUTION</span><h3>Support the developer</h3></div><span class="support-voluntary">Always voluntary</span></div>
   <div class="support-method-grid">
